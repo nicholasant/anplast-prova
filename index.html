@@ -647,7 +647,9 @@ if(matchMedia('(prefers-reduced-motion:no-preference)').matches&&'IntersectionOb
 .pl-fig img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none}
 /* braccio e mano sono pezzi a parte, dietro il corpo: il braccio ruota sulla spalla, la mano sul polso */
 .pl-braccio{position:absolute;inset:0;display:block;transform-origin:79.7% 43.07%;transform:translateX(-1.53%) rotate(0deg)}
-.pl-mano{transform-origin:89.62% 54.37%}
+.pl-mano{position:absolute;inset:0;display:block;transform-origin:89.62% 54.37%}
+.pl-dorso,.pl-palmo{transform-origin:89.62% 54.37%}
+.pl-palmo{opacity:0}
 .pl-occhio{position:absolute;left:31.6%;top:31%;width:15.2%;height:10%;border-radius:50%;background:#E45121;border-bottom:2px solid #7A2A12;transform:scaleY(0);transform-origin:50% 0}
 .pl-occhio.dx{left:56.3%;top:30.7%}
 .pl-fumetto{position:fixed;z-index:40;right:max(132px,calc(env(safe-area-inset-right,0px) + 132px));bottom:calc(176px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:4px;max-width:min(280px,calc(100vw - 150px));background:#FFFFFF;color:var(--testo);border-radius:12px 12px 2px 12px;box-shadow:0 8px 24px rgba(10,25,60,.28);font-weight:600;line-height:1.25}
@@ -704,11 +706,15 @@ if(matchMedia('(prefers-reduced-motion:no-preference)').matches&&'IntersectionOb
   .pl-fig{animation:plEntra .6s .15s cubic-bezier(.3,1.5,.5,1) both,plVivo 7s .9s ease-in-out infinite}
   .pl-braccio{animation:plCiao 7s .9s ease-in-out infinite}
   .pl-mano{animation:plMano 7s .9s ease-in-out infinite}
+  .pl-dorso{animation:plDorso 7s .9s ease-in-out infinite}
+  .pl-palmo{animation:plPalmo 7s .9s ease-in-out infinite}
   .pl-primo .pl-fig{animation-delay:3.7s,4.4s}
-  .pl-primo .pl-braccio,.pl-primo .pl-mano{animation-delay:4.4s}
+  .pl-primo .pl-braccio,.pl-primo .pl-mano,.pl-primo .pl-dorso,.pl-primo .pl-palmo{animation-delay:4.4s}
   .pl-occhio{animation:plOcchi 4.7s 2s infinite}
   .pl-apri:hover .pl-braccio,.pl-apri:focus-visible .pl-braccio{animation:plCiaoSu 1.1s ease-in-out infinite}
-  .pl-apri:hover .pl-mano,.pl-apri:focus-visible .pl-mano{animation:plManoSu .55s ease-in-out infinite}
+  .pl-apri:hover .pl-mano,.pl-apri:focus-visible .pl-mano{animation:plManoSu .6s ease-in-out infinite}
+  .pl-apri:hover .pl-dorso,.pl-apri:focus-visible .pl-dorso{animation:none;opacity:0}
+  .pl-apri:hover .pl-palmo,.pl-apri:focus-visible .pl-palmo{animation:none;opacity:1}
   @keyframes plEntra{from{transform:scale(0)}to{transform:scale(1)}}
   @keyframes plVivo{
     0%,16%,32%,48%,64%,74%,100%{transform:translateY(0) scale(1,1)}
@@ -718,36 +724,52 @@ if(matchMedia('(prefers-reduced-motion:no-preference)').matches&&'IntersectionOb
     90%{transform:translateY(0) scale(1.04,.95)}
     95%{transform:translateY(0) scale(1,1)}
   }
-  /* il braccio sale e resta su ondeggiando appena; è la mano che fa ciao, girando sul polso, un attimo in ritardo sul braccio */
+  /* il braccio sale, la mano si gira col palmo verso chi guarda e fa ciao dal polso; poi si rigira e scende */
   @keyframes plCiao{
-    0%,3%,58%,100%{transform:translateX(-1.53%) rotate(0deg)}
-    9%{transform:translateX(-1.53%) rotate(-134deg)}
-    13%{transform:translateX(-1.53%) rotate(-124deg)}
-    19%{transform:translateX(-1.53%) rotate(-131deg)}
-    25%{transform:translateX(-1.53%) rotate(-122deg)}
-    31%{transform:translateX(-1.53%) rotate(-131deg)}
-    37%{transform:translateX(-1.53%) rotate(-122deg)}
-    43%{transform:translateX(-1.53%) rotate(-128deg)}
-    48%{transform:translateX(-1.53%) rotate(-125deg)}
+    0%,3%,59%,100%{transform:translateX(-1.53%) rotate(0deg)}
+    10%{transform:translateX(-1.53%) rotate(-125deg)}
+    14%{transform:translateX(-1.53%) rotate(-116deg)}
+    20%{transform:translateX(-1.53%) rotate(-121deg)}
+    26%{transform:translateX(-1.53%) rotate(-115deg)}
+    32%{transform:translateX(-1.53%) rotate(-121deg)}
+    38%{transform:translateX(-1.53%) rotate(-115deg)}
+    44%{transform:translateX(-1.53%) rotate(-120deg)}
+    49%{transform:translateX(-1.53%) rotate(-118deg)}
   }
   @keyframes plMano{
-    0%,4%,60%,100%{transform:rotate(0deg)}
-    9%{transform:rotate(16deg)}
-    14%{transform:rotate(-38deg)}
-    20%{transform:rotate(5deg)}
-    26%{transform:rotate(-38deg)}
-    32%{transform:rotate(5deg)}
-    38%{transform:rotate(-38deg)}
-    44%{transform:rotate(-8deg)}
-    49%{transform:rotate(-18deg)}
-    54%{transform:rotate(12deg)}
+    0%,4%,61%,100%{transform:rotate(0deg)}
+    8%{transform:rotate(14deg)}
+    12.5%{transform:rotate(-46deg)}
+    17%{transform:rotate(-59deg)}
+    23%{transform:rotate(-33deg)}
+    29%{transform:rotate(-59deg)}
+    35%{transform:rotate(-33deg)}
+    41%{transform:rotate(-59deg)}
+    46.5%{transform:rotate(-46deg)}
+    51%{transform:rotate(-18deg)}
+    55%{transform:rotate(10deg)}
   }
-  @keyframes plCiaoSu{0%,100%{transform:translateX(-1.53%) rotate(-122deg)}50%{transform:translateX(-1.53%) rotate(-131deg)}}
-  @keyframes plManoSu{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-38deg)}}
+  @keyframes plDorso{
+    0%,8%{transform:scaleX(1);opacity:1}
+    10%{transform:scaleX(.06);opacity:1}
+    10.01%,49.49%{transform:scaleX(.06);opacity:0}
+    49.5%{transform:scaleX(.06);opacity:1}
+    52%,100%{transform:scaleX(1);opacity:1}
+  }
+  @keyframes plPalmo{
+    0%,10%{transform:scaleX(.06);opacity:0}
+    10.01%{transform:scaleX(.06);opacity:1}
+    12.5%{transform:scaleX(1.07);opacity:1}
+    14%,47%{transform:scaleX(1);opacity:1}
+    49.49%{transform:scaleX(.06);opacity:1}
+    49.5%,100%{transform:scaleX(.06);opacity:0}
+  }
+  @keyframes plCiaoSu{0%,100%{transform:translateX(-1.53%) rotate(-115deg)}50%{transform:translateX(-1.53%) rotate(-121deg)}}
+  @keyframes plManoSu{0%,100%{transform:rotate(-33deg)}50%{transform:rotate(-59deg)}}
   @keyframes plOcchi{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
 }
 </style>
-<button type="button" class="pl-apri pl-primo" id="plApri" aria-label="Apri la chat con Plasty, l’assistente di AN Plast" aria-expanded="false" aria-controls="pl"><span class="pl-fig"><span class="pl-braccio"><img src="img/plasty-braccio.webp" alt="" width="231" height="400"><img class="pl-mano" src="img/plasty-mano.webp" alt="" width="231" height="400"></span><img src="img/plasty-corpo.webp" alt="" width="231" height="400"><i class="pl-occhio"></i><i class="pl-occhio dx"></i></span></button>
+<button type="button" class="pl-apri pl-primo" id="plApri" aria-label="Apri la chat con Plasty, l’assistente di AN Plast" aria-expanded="false" aria-controls="pl"><span class="pl-fig"><span class="pl-braccio"><img src="img/plasty-braccio.webp" alt="" width="231" height="400"><span class="pl-mano"><img class="pl-dorso" src="img/plasty-mano.webp" alt="" width="231" height="400"><img class="pl-palmo" src="img/plasty-palmo.webp" alt="" width="231" height="400"></span></span><img src="img/plasty-corpo.webp" alt="" width="231" height="400"><i class="pl-occhio"></i><i class="pl-occhio dx"></i></span></button>
 <div class="pl-fumetto" id="plFumetto" hidden><button type="button" class="dici" id="plDici">Cerchi un tubo? Chiedi a me.</button><button type="button" class="via" id="plVia" aria-label="Chiudi il suggerimento">Chiudi</button></div>
 <div class="pl" id="pl" role="dialog" aria-label="Chat con Plasty" hidden>
   <div class="pl-testa"><img src="img/plasty-viso.webp" alt="" width="240" height="240"><div><b>Plasty</b><small>Assistente automatico di AN Plast</small></div><button type="button" id="plChiudi">Chiudi</button></div>
