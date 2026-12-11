@@ -28,6 +28,27 @@ h3{font-size:1.5rem;font-weight:700;line-height:1.1}
 .btn.vuoto{background:transparent;border-color:#FFFFFF;color:#FFFFFF}
 .btn.vuoto:hover{background:#FFFFFF;color:var(--blu-notte)}
 
+/* schede tecniche e manuali */
+.docu .w{display:flex;flex-direction:column;gap:20px;padding-block:clamp(48px,7vw,84px)}
+.docu{scroll-margin-top:16px}
+.docu .capo p{color:var(--grigio);max-width:42em;margin-top:12px}
+.cerca-doc{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center}
+.cerca-doc input{flex:1 1 300px;min-width:0;max-width:420px;min-height:50px;padding:0 14px;border:2px solid var(--testo);border-radius:6px;background:#FFFFFF;color:var(--testo);font:400 1.02rem var(--corpo)}
+.gruppi{display:flex;flex-wrap:wrap;gap:8px}
+.gruppi button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--riga);background:#FFFFFF;color:var(--testo);font:600 .95rem var(--corpo);cursor:pointer}
+.gruppi button:hover{border-color:var(--testo)}
+.gruppi button[aria-pressed="true"]{background:var(--blu-notte);border-color:var(--blu-notte);color:#FFFFFF}
+.docu .conta{margin:0}
+.gdoc{padding-top:22px;margin-top:8px;border-top:2px solid var(--testo)}
+.gdoc h3{display:flex;align-items:baseline;gap:12px}
+.gdoc h3 small{font:400 .9rem var(--corpo);color:var(--grigio)}
+.gdoc h4{font:600 .98rem var(--corpo);color:var(--grigio);margin:20px 0 0}
+.ldoc{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,52px)}
+.ldoc a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;min-height:50px;padding:13px 0;border-bottom:1px solid var(--riga);text-decoration:none}
+.ldoc .t{min-width:0;font-weight:500;overflow-wrap:anywhere}
+.ldoc .k{flex:none;font-size:.84rem;color:var(--grigio);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ldoc a:hover .t{color:var(--blu);text-decoration:underline}
+
 /* testata */
 .top{background:var(--blu);color:#FFFFFF}
 .top .w{display:flex;flex-wrap:wrap;align-items:center;gap:8px 30px;padding-block:10px}
@@ -216,6 +237,8 @@ footer a{color:#FFFFFF}
   .prod .metti input{flex:0 0 52px;padding:0 4px}
   .prod .metti .btn{min-width:0;padding:0 6px}
   .barra input{max-width:none;flex-basis:100%}
+  .ldoc{grid-template-columns:minmax(0,1fr)}
+  .cerca-doc input{max-width:none;flex-basis:100%}
   .barra select{width:100%}
   .bocca{border-width:9px}
 }
@@ -359,8 +382,23 @@ html.intro .apri h1 i,html.intro .apri p,html.intro .apri .azioni{animation-play
     <li><a href="https://www.anplast.org/wp-content/uploads/MANUALE-CAVIDOTTO-ANPLAST.pdf" target="_blank" rel="noopener">Manuale cavidotto</a></li>
     <li><a href="https://www.anplast.org/wp-content/uploads/Modalita-dinterro-acqua-Rev.05-ANPLAST.pdf" target="_blank" rel="noopener">Come interrare cisterne e serbatoi</a></li>
     <li><a href="https://www.anplast.org/wp-content/uploads/Come-Realizzare-un-Impianto-dIrrigazione-Interrato-AN-PLAST.pdf" target="_blank" rel="noopener">Come realizzare un impianto d’irrigazione interrato</a></li>
-    <li><a href="https://www.anplast.org/downloads/" target="_blank" rel="noopener">Tutte le schede tecniche (oltre 60)</a></li>
+    <li><a href="#schede">Tutte le 66 schede e i manuali</a></li>
   </ul>
+</div></section>
+
+<section class="docu" id="schede"><div class="w">
+  <div class="capo">
+    <h2>Schede tecniche e manuali.</h2>
+    <p>Tutti i documenti di AN Plast in PDF: 4 manuali, le schede di tubi, raccordi, serbatoi, depurazione e irrigazione, e il listino pagina per pagina.</p>
+  </div>
+  <div class="cerca-doc">
+    <input id="qd" type="search" placeholder="Cerca: Imhoff, PGP, corrugato, cisterna 3000…" aria-label="Cerca tra schede tecniche e manuali" autocomplete="off">
+    <div class="gruppi" id="gruppi" role="group" aria-label="Tipo di documento"></div>
+  </div>
+  <p class="conta" id="contaDoc" aria-live="polite"></p>
+  <div id="docu"></div>
+  <p id="vuotoDoc" hidden>Nessun documento con questa ricerca. Se ti serve una scheda che non trovi, chiedila allo 0125 751246 o a info@anplast.org.</p>
+  <noscript><p>L’elenco completo è anche su <a href="https://www.anplast.org/downloads/">anplast.org/downloads</a>.</p></noscript>
 </div></section>
 
 <section class="prev" id="preventivo"><div class="w">
@@ -381,6 +419,7 @@ html.intro .apri h1 i,html.intro .apri p,html.intro .apri .azioni{animation-play
       <div><dt>Telefono</dt><dd class="grande">0125 751246 <button class="copia" data-copia="+390125751246">Copia</button></dd></div>
       <div><dt>WhatsApp</dt><dd class="grande">0125 806501 <button class="copia" data-copia="+390125806501">Copia</button></dd></div>
       <div><dt>Email</dt><dd>info@anplast.org <button class="copia" data-copia="info@anplast.org">Copia</button></dd></div>
+      <div><dt>PEC</dt><dd>anplast@open.legalmail.it <button class="copia" data-copia="anplast@open.legalmail.it">Copia</button></dd></div>
       <div><dt>Sede e magazzino</dt><dd>Via Baio Dora 10, 10013 Borgofranco d’Ivrea (TO)</dd></div>
       <div><dt>Orari</dt><dd>Lunedì–venerdì 8–12 e 14–18, sabato 8–12</dd></div>
     </dl>
@@ -392,8 +431,8 @@ html.intro .apri h1 i,html.intro .apri p,html.intro .apri .azioni{animation-play
   <img src="img/tubo.jpg" alt="Il cielo visto attraverso una fila di tubi">
   <div class="t">
     <h2>Dal 1979 nello stesso posto.</h2>
-    <p>AN Plast nasce nel 1979 come Tousco Srl, nella sede di Borgofranco d’Ivrea dove lavoriamo ancora oggi. Siamo stati tra i primi produttori e distributori di tubo in PVC e polietilene in Piemonte e Valle d’Aosta.</p>
-    <p>Oggi quell’esperienza è un magazzino di oltre 5.000 m² con quasi 4.000 articoli per acquedotti, fognature, scarichi, gasdotti, condotte industriali, edilizia e irrigazione. Scegliamo i fornitori con cura e garantiamo ogni prodotto che esce dal cancello.</p>
+    <p>AN Plast nasce nel 1979 come Tousco Srl, nella sede di Borgofranco d’Ivrea dove lavoriamo ancora oggi. Siamo stati tra i primi produttori e distributori di tubo in PVC e polietilene in Piemonte e Valle d’Aosta: è da quell’esperienza che viene la consulenza per trovare la soluzione giusta a ogni lavoro.</p>
+    <p>Oggi quell’esperienza è un magazzino di oltre 5.000 m² con quasi 4.000 articoli per acquedotti, fognature, scarichi, gasdotti, condotte industriali, edilizia e irrigazione. Scegliamo i fornitori con cura e garantiamo ogni prodotto che esce dal cancello. Consegniamo con mezzi nostri direttamente in cantieri, magazzini e spazi privati.</p>
   </div>
 </div></section>
 </main>
@@ -639,6 +678,46 @@ if(matchMedia('(prefers-reduced-motion:no-preference)').matches&&'IntersectionOb
 }
 </script>
 
+<script>
+// Schede tecniche e manuali: gli stessi file pubblicati su anplast.org/downloads e /listino
+const DOC_BASE='https://www.anplast.org/wp-content/uploads/';
+const DOCS=[{"g":"Manuali","s":[{"n":"","d":[["Manuale tubi e raccordi in polietilene","MANUALE-AN-PLAST-TUBI-RACC-PE-ANPLAST-1.pdf",2.2],["Manuale di installazione dei tubi da fognatura","MANUALE-INSTALLAZIONE-TUBI-FOGNATURA-ANPLAST.pdf",6.1],["Manuale tecnico tubi strutturati","MANUALE-TECNICO-tubi-Strutturati-ANPLAST.pdf",1.4],["Manuale cavidotto","MANUALE-CAVIDOTTO-ANPLAST.pdf",0.5]]}]},{"g":"Tubi e raccordi","s":[{"n":"","d":[["Tubi PVC per fognatura","TUBI-PVC-Fognatura-ANPLAST.pdf",0.7],["Tubi PVC RAL EN 1401","Scheda-tecnica-TUBI-PVC-RAL-1401-ANPLAST.pdf",1.3],["Prontuario tubi PVC","PRONTUARIO-TUBI-PVC-RAL-AN-PLAST.pdf",7.6],["Tubi PVC Super","TUBI-PVC-SUPER-ANPLAST.pdf",0.7],["Tubo PVC marrone","TUBO-PVC-marrone-ANPLAST.pdf",0.7],["Tubo PVC grigio e avorio","TUBO-PVC-Grigio-e-Avorio-ANPLAST.pdf",0.7],["Tubo strutturato per fognatura","TUBO-STRUTTURATO-Fogna-ANPLAST.pdf",0.7],["Tubo strutturato in PVC a tre strati","Tubo-Strutturato-PVC-Tre-Strati-scheda-Tecnica-ANPLAST.pdf",0.8],["Tubo strutturato per drenaggio","TUBO-STRUTTURATO-Drenaggio-ANPLAST.pdf",0.7],["Tubo corrugato per drenaggio","TUBO-CORRUGATO-Drenaggio-ANPLAST.pdf",0.7],["Tubo corrugato cavidotto","TUBO-CORRUGATO-CAVIDOTTO-ANPLAST.pdf",0.7],["Tubi in polipropilene (PP): caratteristiche","Caratesistiche-TUBI-PP-Normale-ANPLAST.pdf",0.3],["Polipropilene (PP): scheda tecnica","Scheda-tecnica-POLIPROPILENE-PP-ANPLAST.pdf",0.8]]}]},{"g":"Serbatoi, cisterne e depurazione","s":[{"n":"","d":[["Modalità d’interro di cisterne e serbatoi","Modalita-dinterro-acqua-Rev.05-ANPLAST.pdf",5.2],["Cisterna da interro CI 3000","SCHEDA-TECNICA-CISTERNA-DA-INTERRO-CI-3000-ANPLAST.pdf",1.6],["Cisterna da interro CI 5700","SCHEDA-TECNICA-CISTERNA-DA-INTERRO-CI-5700-ANPLAST.pdf",0.8],["Serbatoio da interro: cisterna 10700","scheda-tecnica-serbatoio-da-interro-cisterna-10700-ANPLAST.pdf",0.9],["Serbatoio da interro: cisterna liscia","scheda-tecnica-serbatoio-da-interro-cisterna-liscia-ANPLAST.pdf",1.0],["Serbatoio esterno verticale","scheda-tecnica-serbatoi-esterno-verticale-ANPLAST.pdf",0.8],["Serbatoio esterno a cisterna","scheda-tecnica-serbatoi-esterno-cisterna-ANPLAST.pdf",0.9],["Serbatoio esterno a panettone","scheda-tecnica-serbatoi-esterno-panettone-ANPLAST.pdf",0.8],["Serbatoio a panettone","Scheda-tecnica-panettone-ANPLAST.pdf",1.0],["Fosse Imhoff: scheda tecnica e manuale (rev. 03)","Scheda-tecnica-Manuale-Imhoff-Rev03-AN-PLAST-1.pdf",1.3],["Degrassatori: scheda tecnica e manuale (rev. 03)","Scheda-tecnica-Manuale-Degrassatori-Rev.03-ANPLAST-1.pdf",1.5],["Percolatori aerobici a uscita alta: scheda tecnica e manuale (rev. 04)","Scheda-tecnica-Manuale-Percolatori-Aerobici-uscita-alta-Rev04-ANPLAST.pdf",1.9],["Filtro percolatore aerobico a uscita alta con soffiante IMPT4","scheda-tecnica-filtri-percolatori-aerobici-uscita-alta-soffiante-impt4-ANPLAST.pdf",1.9],["Stazione di sollevamento Picosol a pompa singola","scheda-tecnica-stazioni-sollevamento-picosol-singola-pompa-ANPLAST.pdf",1.0],["Pozzetto scolmatore PSC (rev. 03)","POZZETTO-SCOLMATORE-Scheda-tecnica-generica-PSC-Rev.03-ANPLAST.pdf",0.8],["Pozzetto disperdente","scheda-tecnica-pozzetto-disperdente-ANPLAST.pdf",0.7],["Pozzetto di cacciata","scheda-tecnica-pozzetto-di-cacciata-ANPLAST.pdf",0.8],["Pozzetto per prelievi fiscali","scheda-tecnica-pozzetto-prelievi-fiscali-ANPLAST.pdf",0.7],["Pozzetto filtro foglie compatto autopulente","Scheda-tecnica-Pozzetto-filtro-foglie-compatto-autopulente-2-ANPLAST.pdf",1.0],["Depliant tecnico depurazione","Depliant-Tecnico-DEPURAZIONE-2020-ANPLAST.pdf",20.3]]}]},{"g":"Irrigazione","s":[{"n":"Guide","d":[["Come realizzare un impianto d’irrigazione interrato","Come-Realizzare-un-Impianto-dIrrigazione-Interrato-AN-PLAST.pdf",2.1],["Come realizzare un impianto di irrigazione a vista","Come_realizzare_un_impianto_di_irrigazione_a_vista-AN-PLAST.pdf",1.8],["Come installare un programmatore a rubinetto","Come-Installare-un-Programmatore-a-Rubinetto-AN-PLAST.pdf",3.4],["Progetto di un impianto d’irrigazione","Progetto-Impianto-Di-Irrigazione-AN-PLAST.pdf",1.0]]},{"n":"Irrigatori dinamici e MP Rotator","d":[["Irrigatore dinamico PGP: scheda","IC_PGP_IT-AN-PLAST.pdf",1.0],["Irrigatore dinamico PGP: regolazione","PGPADJ-AN-PLAST.pdf",0.7],["Irrigatore dinamico PGM: scheda","PGM-AN-PLAST.pdf",0.7],["Irrigatore dinamico PGM: installazione","PGM-INSTALLAZIONE-AN-PLAST.pdf",2.4],["Irrigatore MP Rotator: scheda","CA-Cutsheet-MP-Rotator-IT-AN-PLAST.pdf",1.3],["Irrigatore MP Rotator: guida d’installazione","MP_Rotator_INT-973_CA_RevA_ProductInstructionGuide_Web.pdf",1.8]]},{"n":"Programmatori Hunter","d":[["Programmatore Pro-HC Wi-Fi: documento 1","ProHC-HUNTER-Programmatore-WIFI-3-AN-PLAST.pdf",0.8],["Programmatore Pro-HC Wi-Fi: documento 2","ProHC-HUNTER-Programmatore-WIFI-2-ANPLAST.pdf",0.9],["Programmatore Pro-HC Wi-Fi: documento 3","ProHC-HUNTER-Programmatore-WIFI-ANPLAST.pdf",0.9],["Programmatore Pro-C (senza Wi-Fi)","Programmatore-PRO-C-NO-WIFI-ANPLAST-.pdf",0.4],["Programmatore X2","Prog-x2-Ita-AN-PLAST.pdf",0.8],["Programmatore a rubinetto 1–2 zone, Bluetooth e non","Programmatore-a-Rubinetto-BT-e-NON-AN-PLAST.pdf",1.0]]},{"n":"Elettrovalvole e ala gocciolante","d":[["Elettrovalvole Irritec: scheda tecnica","SCHEDA-TECNICA-ELETTROVALVOLE-IRRITEC-ANPLAST.pdf",2.5],["Ala gocciolante autocompensante PC, diametro 16: scheda tecnica","Scheda-tecnica-ALA-GOCCIOLANTE-AUTOCOMPENSANTE-PC-Diametro-16-AN-PLAST.pdf",0.7]]},{"n":"Irrigatori rossi e a lungo raggio","d":[["Irrigatori rossi: tutti i modelli","irrigatori-TUTTI.pdf",0.4],["Irrigatore R25","Irrigatore-R25-AN-PLAST.pdf",0.8],["Irrigatore R25S","Irrigatore-R25S-ANPLAST.pdf",0.9],["Irrigatore R18","Irrigatore-R18-AN-PLAST.pdf",0.8],["Irrigatore R15","Irrigarore-R15.pdf",0.3],["Irrigatore R15S","Irrigatore-R15S.pdf",0.3],["Irrigatore R6","Irrigatore-R6.pdf",0.3],["Irrigatore AB","Irrigatore-AB.pdf",0.3],["Irrigatore R3","Irrigatore-R3.pdf",0.3],["Irrigatore R3S","Irrigatore-R3S.pdf",0.3],["Catalogo Nodolini: irrigatori a lungo raggio, oltre 100 metri di getto","Catalogo-Nodolini-CATALOGO-AN-PLAST-MASTER-2022.pdf",8.4]]}]},{"g":"Listino pagina per pagina","s":[{"n":"","d":[["Listino completo (28 pagine, rev. 5, ottobre 2023)","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-1.pdf",4.7],["Pag. 1 · Copertina","1111-ULTIMO-Listinocompleto-2020-rev5-Ott-2023-1-ok.pdf",13.9],["Pag. 2 · Tubi PVC edilizia","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-2.pdf",0.2],["Pag. 3 · Raccordi PVC edilizia","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-1.pdf#page=3",4.7],["Pag. 4 · Tubi PVC fognatura a marchio con guarnizione","ULTIMO-Listino-completo-2020-rev5-Ott-2023-pag4.pdf",0.1],["Pag. 5 · Raccordi PVC fognatura a marchio con guarnizione","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-5.pdf",0.2],["Pag. 6 · Tubi polietilene PE AD e BD, gas e acquedotto a marchio (1)","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-6.pdf",0.2],["Pag. 7 · Tubi polietilene PE AD e BD, gas e acquedotto a marchio (2)","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-7.pdf",0.2],["Pag. 8 · Tubi polipropilene grigio per scarichi interni con guarnizione (1)","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-8.pdf",0.2],["Pag. 9 · Tubi polipropilene grigio per scarichi interni con guarnizione (2)","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-9.pdf",0.2],["Pag. 10 · Raccordi a compressione (1)","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-10.pdf",0.2],["Pag. 11 · Raccordi a compressione (2)","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-11.pdf",0.2],["Pag. 12 · Raccordi polipropilene nero filettati (1)","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-12.pdf",0.2],["Pag. 13 · Raccordi polipropilene nero filettati (2)","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-13.pdf",0.4],["Pag. 14 · Raccordi elettrosaldabili","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-14.pdf",0.2],["Pag. 15 · Giunti di transizione, flange e altri raccordi","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-15.pdf",0.2],["Pag. 16 · Raccordi PE testa a testa","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-16.pdf",0.2],["Pag. 17 · Tubo corrugato strutturato in barre, cavidotto e drenaggio in rotoli","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-17.pdf",0.2],["Pag. 18 · Valvole a sfera e saracinesche in metallo","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-18.pdf",0.3],["Pag. 19 · Pozzetti, canalette e chiusini in plastica","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-19.pdf",0.2],["Pag. 20 · Canali di gronda e tubi marroni per pluviali","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-20.pdf",0.3],["Pag. 21 · Chiusini in ghisa sferoidale","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-21.pdf",0.2],["Pag. 22 · Serbatoi e contenitori per acqua potabile e depurazione (1)","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-22.pdf",0.3],["Pag. 23 · Serbatoi e contenitori per acqua potabile e depurazione (2)","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-23.pdf",0.3],["Pag. 24 · Accessori vari","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-24.pdf",0.3],["Pag. 25 · Irrigazione: irrigatori, programmatori, elettrovalvole e altro (1)","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-25.pdf",0.4],["Pag. 26 · Irrigazione: irrigatori, programmatori, elettrovalvole e altro (2)","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-26.pdf",0.2],["Pag. 27 · Irrigazione e antincendio: idranti e saracinesche","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-27.pdf",0.4],["Pag. 28 · Indice","1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-28.pdf",0.4]]}]}];
+const DOC_PIANI=DOCS.flatMap(g=>g.s.flatMap(s=>s.d.map(d=>({t:d[0],f:d[1],m:d[2],g:g.g,s:s.n}))));
+(()=>{
+  const piano=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  DOC_PIANI.forEach(d=>d.k=piano(d.t+' '+d.g+' '+d.s+' '+d.f));
+  const qd=document.getElementById('qd'),box=document.getElementById('docu'),gr=document.getElementById('gruppi'),conta=document.getElementById('contaDoc'),vuoto=document.getElementById('vuotoDoc');
+  let scelto='';
+  const peso=m=>'PDF · '+(m<0.1?'0,1':String(m).replace('.',','))+' MB';
+  function riga(d){
+    const li=document.createElement('li'),a=document.createElement('a'),t=document.createElement('span'),k=document.createElement('span');
+    a.href=DOC_BASE+d.f;a.target='_blank';a.rel='noopener';t.className='t';t.textContent=d.t;k.className='k';k.textContent=peso(d.m);a.append(t,k);li.append(a);return li;
+  }
+  function disegnaDoc(){
+    const parole=piano(qd.value).split(' ').filter(Boolean);let n=0;box.textContent='';
+    for(const g of DOCS){
+      if(scelto&&g.g!==scelto)continue;
+      const blocco=document.createElement('div');blocco.className='gdoc';let nel=0;
+      const h=document.createElement('h3');h.textContent=g.g;blocco.append(h);
+      for(const s of g.s){
+        const ok=DOC_PIANI.filter(d=>d.g===g.g&&d.s===s.n&&parole.every(w=>d.k.includes(w)));
+        if(!ok.length)continue;
+        if(s.n){const h4=document.createElement('h4');h4.textContent=s.n;blocco.append(h4)}
+        const ul=document.createElement('ul');ul.className='ldoc';ok.forEach(d=>ul.append(riga(d)));blocco.append(ul);nel+=ok.length;
+      }
+      if(nel){const sm=document.createElement('small');sm.textContent=nel===1?'1 documento':nel+' documenti';h.append(sm);box.append(blocco);n+=nel}
+    }
+    vuoto.hidden=n>0;
+    conta.textContent=parole.length||scelto?(n===1?'1 documento trovato':n+' documenti trovati'):DOC_PIANI.length+' documenti';
+  }
+  [['','Tutti'],...DOCS.map(g=>[g.g,g.g])].forEach(([v,nome],i)=>{
+    const b=document.createElement('button');b.type='button';b.textContent=nome;b.setAttribute('aria-pressed',i===0?'true':'false');
+    b.addEventListener('click',()=>{scelto=v;[...gr.children].forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));disegnaDoc()});
+    gr.append(b);
+  });
+  qd.addEventListener('input',disegnaDoc);disegnaDoc();
+})();
+</script>
 <!-- Plasty: l'assistente del sito. Non usa servizi esterni: cerca nel catalogo già caricato e risponde con i dati di questa pagina. -->
 <style>
 .pl-apri{position:fixed;z-index:40;right:max(4px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));width:147px;height:180px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}
@@ -795,7 +874,22 @@ function consegna(){
 function listino(){
   const m=dico('Il listino completo è un PDF di 28 pagine (revisione 5, ottobre 2023).');
   link(m,'Apri il listino',DOC+'1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-1.pdf');
-  link(dico('Per manuali e schede tecniche:'),'Tutte le schede (oltre 60)','https://www.anplast.org/downloads/');
+  dico('Sul sito ci sono anche 66 schede tecniche e manuali. Se mi dici quale ti serve te la cerco io: per esempio «scheda Imhoff» o «manuale cavidotto».');
+  scelte([{t:'Vedi tutte le schede',eco:false,fa:vaiSchede}]);
+}
+function vaiSchede(){chiudi();location.hash='#schede'}
+// schede e manuali: cerca fra i documenti della sezione «Schede tecniche e manuali»
+const GENERICHE=new Set('scheda schede tecnica tecniche manuale manuali documento documenti pdf scaricare scarica download istruzioni file'.split(' '));
+function documenti(testo){
+  const w=parole(testo).filter(x=>!GENERICHE.has(x)&&!VUOTE.has(x)).map(radice);
+  if(!w.length)return false;
+  const ris=DOC_PIANI.map(d=>{const k=d.k.split(' ');return{d,pt:w.filter(x=>k.some(a=>somiglia(a,x))).length}})
+    .filter(r=>r.pt>=Math.max(1,Math.ceil(w.length*.6))).sort((a,b)=>b.pt-a.pt).slice(0,6);
+  if(!ris.length)return false;
+  const m=dico(ris.length===1?'Ho trovato questo documento:':'Ho trovato questi documenti:');
+  ris.forEach(r=>{m.append(document.createElement('br'));const a=el('a','',r.d.t);a.href=DOC_BASE+r.d.f;a.target='_blank';a.rel='noopener';m.append(a)});
+  scelte([{t:'Vedi tutte le schede',eco:false,fa:vaiSchede}]);
+  return true;
 }
 function prezzi(){dico('I prezzi del negozio sono di listino: sconto, IVA e trasporto sono esclusi. Te li confermiamo noi rispondendo al preventivo, insieme alla disponibilità.');scelte([{t:'Voglio un preventivo',fa:preventivo}])}
 function storia(){dico('AN Plast nasce nel 1979 come Tousco Srl, a Borgofranco d’Ivrea, dove lavoriamo ancora oggi. Il magazzino è di oltre 5.000 m², con quasi 4.000 articoli per acquedotti, fognature, scarichi, gas, edilizia e irrigazione.')}
@@ -897,7 +991,8 @@ function rispondi(testo){
   if(/dove siete|dove vi trov|indirizz|\bsede\b|arrivar|mappa|maps|dove si trova/.test(t))return dove();
   if(/telefon|numero|chiamar|whatsapp|mail|contatt|operator|persona|umano|parlare con|ufficio/.test(t))return persona();
   if(/consegn|spedi|sped\b|trasport|camion|corrier|ritir/.test(t))return consegna();
-  if(/listino|catalogo pdf|sched[ae] tecnic|manual|certificat/.test(t))return listino();
+  if(/\bsched[ae]|manual|document|\bpdf\b|prontuario|depliant|istruzion|come (si )?(posa|install|realizz|interr)/.test(t)){if(documenti(testo))return;return listino()}
+  if(/listino|catalogo pdf|certificat/.test(t))return listino();
   if(/scont|\biva\b|pagament|fattur|bonific/.test(t)){if(/pagament|fattur|bonific/.test(t)){dico('Per pagamenti e fatturazione ti risponde l’ufficio.');return persona()}return prezzi()}
   if(/disponibil|magazzino|pronta consegna|in casa/.test(t)&&parole(testo).length<5){dico('La disponibilità te la confermiamo noi rispondendo al preventivo: in magazzino ci sono quasi 4.000 articoli.');return scelte([{t:'Voglio un preventivo',fa:preventivo}])}
   if(/chi siete|chi siamo|storia|da quanto|1979|tousco/.test(t))return storia();
@@ -910,6 +1005,7 @@ function rispondi(testo){
   const ris=cerca(testo);
   if(mostra(ris,0))return;
   if(consiglio(t))return;
+  if(documenti(testo))return;
   dico('Nel negozio online non l’ho trovato. In magazzino però ci sono quasi 4.000 articoli: lo metto in un preventivo e ti risponde l’ufficio?');
   scelte([{t:'Sì, mettilo nel preventivo',fa:()=>preventivo(testo)},{t:'Cerco altro',fa:()=>{dico('Dimmi pure.');inp.focus()}},{t:'Parlare con una persona',fa:persona}]);
 }
