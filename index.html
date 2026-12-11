@@ -639,4 +639,298 @@ if(matchMedia('(prefers-reduced-motion:no-preference)').matches&&'IntersectionOb
 }
 </script>
 
+<!-- Plasty: l'assistente del sito. Non usa servizi esterni: cerca nel catalogo già caricato e risponde con i dati di questa pagina. -->
+<style>
+.pl-apri{position:fixed;z-index:40;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));width:78px;height:78px;padding:0;border-radius:50%;border:6px solid #FFFFFF;background:var(--blu);cursor:pointer;box-shadow:0 8px 24px rgba(10,25,60,.42)}
+.pl-apri img{position:absolute;left:50%;bottom:0;width:86px;height:auto;max-width:none;transform:translateX(-50%);clip-path:inset(-30px 0 0 0 round 0 0 32px 32px);pointer-events:none}
+.pl-apri:hover{border-color:var(--arancio)}
+.pl-fumetto{position:fixed;z-index:40;right:max(104px,calc(env(safe-area-inset-right,0px) + 104px));bottom:calc(98px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:4px;max-width:min(280px,calc(100vw - 130px));background:#FFFFFF;color:var(--testo);border-radius:12px 12px 2px 12px;box-shadow:0 8px 24px rgba(10,25,60,.28);font-weight:600;line-height:1.25}
+.pl-fumetto button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.pl-fumetto .dici{padding:12px 4px 12px 16px}
+.pl-fumetto .via{padding:12px 12px;color:var(--grigio);font-weight:400}
+.pl{position:fixed;z-index:60;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 32px));height:min(660px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--cemento);color:var(--testo);border-radius:10px;overflow:hidden;box-shadow:0 18px 60px rgba(10,25,60,.45)}
+.pl-testa{display:flex;align-items:center;gap:12px;background:var(--blu);color:#FFFFFF;padding:10px 12px 10px 14px}
+.pl-testa img{width:54px;height:54px;flex:none;border-radius:50%;background:var(--blu-notte);object-fit:cover;object-position:50% 20%}
+.pl-testa div{min-width:0;flex:1;line-height:1.15}
+.pl-testa b{display:block;font:700 1.55rem/1 var(--titoli);letter-spacing:.01em}
+.pl-testa small{font-size:.86rem;opacity:.92}
+.pl-testa button{min-height:44px;padding:0 14px;border-radius:6px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#FFFFFF;font:600 .95rem var(--corpo);cursor:pointer}
+.pl-testa button:hover{background:#FFFFFF;color:var(--blu-notte)}
+.pl-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:16px 14px}
+.pl-ciao{display:flex;align-items:flex-end;gap:10px}
+.pl-ciao img{width:74px;height:auto;flex:none}
+.pl-m{max-width:88%;padding:10px 14px;border-radius:4px 14px 14px 14px;background:#FFFFFF;white-space:pre-line;overflow-wrap:anywhere;line-height:1.4}
+.pl-m.io{align-self:flex-end;background:var(--blu-notte);color:#FFFFFF;border-radius:14px 4px 14px 14px}
+.pl-m a{color:var(--blu);font-weight:600}
+.pl-m .riep{display:block;margin-top:8px;padding:10px 12px;background:var(--cemento);border-radius:6px;font-size:.93rem}
+.pl-scelte{display:flex;flex-wrap:wrap;gap:8px}
+.pl-scelte button,.pl-scelte a{display:inline-flex;align-items:center;min-height:42px;padding:0 15px;border-radius:999px;border:2px solid var(--blu);background:#FFFFFF;color:var(--blu-notte);font:600 .95rem var(--corpo);text-decoration:none;cursor:pointer}
+.pl-scelte button:hover,.pl-scelte a:hover{background:var(--blu);color:#FFFFFF}
+.pl-scelte .forte{background:var(--arancio-btn);border-color:var(--arancio-btn);color:#FFFFFF}
+.pl-scelte .forte:hover{background:#A93615;border-color:#A93615}
+.pl-p{display:grid;grid-template-columns:58px minmax(0,1fr);gap:6px 12px;padding:12px;background:#FFFFFF;border-radius:8px}
+.pl-p .f{width:58px;height:58px;display:grid;place-items:center;background:var(--cemento);border-radius:6px;overflow:hidden;font:700 1rem var(--titoli);color:var(--grigio)}
+.pl-p .f img{width:100%;height:100%;object-fit:contain;background:#FFFFFF}
+.pl-p .n{font:700 1.12rem/1.1 var(--titoli)}
+.pl-p .c{font-size:.84rem;color:var(--grigio)}
+.pl-p .giu{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pl-p select{flex:1 1 100%;min-width:0;min-height:42px;padding:0 8px;border:2px solid var(--riga);border-radius:6px;background:#FFFFFF;color:var(--testo);font:400 .92rem var(--corpo)}
+.pl-p .pr{flex:1;font:700 1.3rem/1 var(--titoli);color:var(--blu-notte);font-variant-numeric:tabular-nums}
+.pl-p input{width:62px;min-height:42px;border:2px solid var(--riga);border-radius:6px;text-align:center;font:400 .95rem var(--corpo);color:var(--testo);background:#FFFFFF}
+.pl-p .btn{min-height:42px;padding:0 14px;font-size:.95rem}
+.pl-p .sch{grid-column:1/-1;font-size:.86rem;color:var(--blu);font-weight:600}
+.pl-scrivi{display:flex;flex-direction:row;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#FFFFFF;border-top:1px solid var(--riga)}
+.pl-scrivi input{flex:1;min-width:0;min-height:48px;padding:0 12px;border:2px solid var(--riga);border-radius:6px;font:400 1rem var(--corpo);color:var(--testo);background:#FFFFFF}
+.pl-scrivi .btn{flex:none;min-height:48px;padding:0 18px}
+@media (max-width:820px){
+  .pl-apri{bottom:calc(78px + env(safe-area-inset-bottom,0px));right:max(12px,env(safe-area-inset-right,0px));width:68px;height:68px;border-width:5px}
+  .pl-apri img{width:76px;clip-path:inset(-30px 0 0 0 round 0 0 28px 28px)}
+  .pl-fumetto{right:max(88px,calc(env(safe-area-inset-right,0px) + 88px));bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  .pl{inset:0;width:100%;height:100dvh;border-radius:0}
+  .pl-testa{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+}
+@media (prefers-reduced-motion:no-preference){
+  .pl{animation:entra .28s cubic-bezier(.2,.8,.2,1) both}
+  .pl-fumetto{animation:entra .4s ease both}
+  .pl-m,.pl-p{animation:entra .22s ease both}
+  .pl-apri{transition:transform .15s ease,border-color .15s ease}
+  .pl-apri:active{transform:scale(.94)}
+}
+</style>
+<button type="button" class="pl-apri" id="plApri" aria-label="Apri la chat con Plasty, l’assistente di AN Plast" aria-expanded="false" aria-controls="pl"><img src="img/plasty-viso.webp" alt="" width="240" height="240"></button>
+<div class="pl-fumetto" id="plFumetto" hidden><button type="button" class="dici" id="plDici">Cerchi un tubo? Chiedi a me.</button><button type="button" class="via" id="plVia" aria-label="Chiudi il suggerimento">Chiudi</button></div>
+<div class="pl" id="pl" role="dialog" aria-label="Chat con Plasty" hidden>
+  <div class="pl-testa"><img src="img/plasty-viso.webp" alt="" width="240" height="240"><div><b>Plasty</b><small>Assistente automatico di AN Plast</small></div><button type="button" id="plChiudi">Chiudi</button></div>
+  <div class="pl-log" id="plLog" aria-live="polite"></div>
+  <form class="pl-scrivi" id="plForm" novalidate><input id="plIn" type="text" autocomplete="off" aria-label="Scrivi a Plasty" placeholder="Es. tubo PVC 160 SN8"><button class="btn" type="submit">Invia</button></form>
+</div>
+<script>
+(()=>{
+const WA='https://wa.me/390125806501',MAPPA='https://www.google.com/maps/search/?api=1&query=AN+Plast+Via+Baio+Dora+10+Borgofranco+d%27Ivrea';
+const DOC='https://www.anplast.org/wp-content/uploads/';
+const pl=$('pl'),log=$('plLog'),inp=$('plIn'),apriB=$('plApri'),fum=$('plFumetto');
+const fermo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let iniziato=false,passo=null,prev={lista:'',luogo:'',nome:''},ultimi=[],daDove=0;
+
+// --- testo ---
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
+  .replace(/[ø⌀]/g,' ').replace(/\b(dn|diam|diametro|de)\.?\s*(?=\d)/g,' ').replace(/(\d)\s*mm\b/g,'$1 ')
+  .replace(/\b(sn|pn|sdr)\s*(\d)/g,'$1 $2').replace(/[^a-z0-9/,.]+/g,' ').replace(/[.,](?!\d)/g,' ').trim();
+const radice=w=>w.length>=4&&/[aeio]$/.test(w)?w.slice(0,-1):w;
+const NUM=/^\d+([.,/]\d+)?$/;
+const VUOTE=new Set('di da del dei delle della il lo la le gli un una uno per con in a e o che mi ci ho ha avete hai cerco cercavo cerca vorrei voglio serve servono servirebbe bisogno trovare trova avere prezzo prezzi costo costa quanto quanti quale quali come dove sono siete mt ml metri metro pezzi pezzo pz nr grazie ciao salve buongiorno buonasera plasty'.split(' '));
+const parole=s=>norm(s).split(' ').filter(Boolean);
+// parole chiave delle famiglie (le stesse delle testate di tubo)
+const FAM=[];for(const x of T)for(const w of parole(x[0]+' '+x[6]))if(w.length>3)FAM.push([radice(w),x[3]]);
+const somiglia=(a,r)=>r.length<4?a===r:a.startsWith(r);
+function indice(p){
+  if(p.pl)return p.pl;
+  return p.pl={n:parole(p.n).map(radice),c:parole(NOMI[p.c]||'').map(radice),v:p.v.map(v=>parole((v[1]||'')+' '+(v[2]||'')).map(radice))};
+}
+function cerca(testo){
+  const tk=parole(testo).filter(w=>!VUOTE.has(w)),nums=tk.filter(w=>NUM.test(w)),wd=tk.filter(w=>!NUM.test(w)).map(radice);
+  if(!wd.length&&!nums.length)return [];
+  const fam=new Set(FAM.filter(f=>wd.some(w=>somiglia(f[0],w)||somiglia(w,f[0]))).map(f=>f[1]));
+  const out=[];
+  for(const p of PROD){
+    const ix=indice(p);let pt=0,ok=0;
+    for(const w of wd){
+      if(ix.n.some(a=>somiglia(a,w))){pt+=3;ok++}
+      else if(ix.c.some(a=>somiglia(a,w))){pt+=2;ok++}
+      else if(ix.v.some(v=>v.some(a=>somiglia(a,w)))){pt+=1.5;ok++}
+      else if(fam.has(p.c)){pt+=1;ok+=.5}
+    }
+    if(fam.has(p.c))pt+=2;
+    if(wd.length&&ok<Math.max(1,wd.length*.6))continue;
+    // la misura giusta fra le varianti
+    let best=0,bi=-1;
+    ix.v.forEach((v,i)=>{let s=0;for(const n of nums)if(v.includes(n)||v.some(a=>a.split('/').includes(n)))s+=2;for(const w of wd)if(v.some(a=>somiglia(a,w)))s+=1;if(s>best){best=s;bi=i}});
+    const nOk=nums.length?nums.filter(n=>ix.v.some(v=>v.includes(n)||v.some(a=>a.split('/').includes(n)))||ix.n.includes(n)).length:0;
+    if(nums.length&&!wd.length&&!nOk)continue;
+    pt+=nOk*2+best*.25;
+    if(pt>=2)out.push({p,pt,bi});
+  }
+  out.sort((a,b)=>b.pt-a.pt||a.p.n.localeCompare(b.p.n,'it',{numeric:true}));
+  return out;
+}
+
+// --- messaggi ---
+const giu=()=>{log.scrollTop=log.scrollHeight};
+function dico(testo,cls){const m=el('div','pl-m'+(cls?' '+cls:''),testo);log.append(m);giu();return m}
+function link(m,testo,href){m.append(document.createTextNode(' '));const a=el('a','',testo);a.href=href;a.target='_blank';a.rel='noopener';m.append(a);return m}
+function scelte(lista){
+  const d=el('div','pl-scelte');
+  for(const s of lista){
+    let b;
+    if(s.href){b=el('a',s.forte?'forte':'',s.t);b.href=s.href;b.target='_blank';b.rel='noopener'}
+    else{b=el('button',s.forte?'forte':'',s.t);b.type='button';b.addEventListener('click',()=>{if(s.eco!==false)dico(s.t,'io');s.fa()})}
+    d.append(b);
+  }
+  log.append(d);giu();return d;
+}
+const MENU=()=>scelte([
+  {t:'Cerco un prodotto',fa:()=>{passo=null;dico('Scrivimi cosa cerchi, anche con la misura. Per esempio: tubo PVC 160 SN8, gomito a compressione 32, chiusino in ghisa.');inp.focus()}},
+  {t:'Voglio un preventivo',fa:preventivo},
+  {t:'Orari e dove siete',fa:()=>{orari();dove()}},
+  {t:'Consegnate?',fa:consegna},
+  {t:'Listino e schede',fa:listino},
+  {t:'Parlare con una persona',fa:persona}
+]);
+
+// --- risposte fisse: gli stessi dati scritti nella pagina ---
+function orari(){dico('Siamo aperti dal lunedì al venerdì 8–12 e 14–18, il sabato 8–12.')}
+function dove(){link(dico('Sede e magazzino sono in Via Baio Dora 10, 10013 Borgofranco d’Ivrea (TO).'),'Apri Google Maps',MAPPA)}
+function persona(){
+  dico('Ti rispondono in ufficio:\nTelefono 0125 751246\nWhatsApp 0125 806501\nEmail info@anplast.org\nLunedì–venerdì 8–12 e 14–18, sabato 8–12.');
+  scelte([{t:'Scrivi su WhatsApp',href:WA,forte:true}]);
+}
+function consegna(){
+  dico('Sì. Consegniamo con i nostri camion in cantieri, magazzini e spazi privati in Piemonte e Valle d’Aosta, senza corrieri di mezzo. Se preferisci passi a caricare in sede.\nIl costo del trasporto te lo diciamo nel preventivo.');
+  scelte([{t:'Voglio un preventivo',fa:preventivo}]);
+}
+function listino(){
+  const m=dico('Il listino completo è un PDF di 28 pagine (revisione 5, ottobre 2023).');
+  link(m,'Apri il listino',DOC+'1111-ULTIMO-Listino-completo-2020-rev5-Ott-2023-1.pdf');
+  link(dico('Per manuali e schede tecniche:'),'Tutte le schede (oltre 60)','https://www.anplast.org/downloads/');
+}
+function prezzi(){dico('I prezzi del negozio sono di listino: sconto, IVA e trasporto sono esclusi. Te li confermiamo noi rispondendo al preventivo, insieme alla disponibilità.');scelte([{t:'Voglio un preventivo',fa:preventivo}])}
+function storia(){dico('AN Plast nasce nel 1979 come Tousco Srl, a Borgofranco d’Ivrea, dove lavoriamo ancora oggi. Il magazzino è di oltre 5.000 m², con quasi 4.000 articoli per acquedotti, fognature, scarichi, gas, edilizia e irrigazione.')}
+// che cosa serve per...
+const USI=[
+  [/fogn|scaric|acque nere|acque bianche|interrat/,'Per fognature e scarichi interrati si usa il tubo in PVC SN4 o SN8 con guarnizione; per i grandi diametri il tubo strutturato.',['tubi-pvc-sn-8-sn4-sn-2','tubo-strutturato'],'MANUALE-INSTALLAZIONE-TUBI-FOGNATURA-ANPLAST.pdf','Come posare i tubi da fognatura'],
+  [/acquedott|acqua potabil|pression|polietilen/,'Per acquedotti e acqua in pressione si usa il tubo in polietilene PE 100, in barre o rotoli, con raccordi a compressione o elettrosaldabili.',['tubo-pe-100','racc-pe-unidelta'],'MANUALE-AN-PLAST-TUBI-RACC-PE-ANPLAST-1.pdf','Manuale tubi e raccordi in polietilene'],
+  [/\bgas\b|metano/,'Per il gas c’è il tubo in polietilene con riga gialla.',['tubo-pe-gas'],'',''],
+  [/cav[io]dott|cavi|elettric|dren/,'Per cavidotti e drenaggi si usa il tubo corrugato.',['tubo-corrugato'],'MANUALE-CAVIDOTTO-ANPLAST.pdf','Manuale cavidotto'],
+  [/piovan|cistern|serbatoi|imhoff|degrassator|depura/,'Per accumulo d’acqua e depurazione ci sono cisterne, serbatoi e fosse Imhoff.',['cisterne'],'Modalita-dinterro-acqua-Rev.05-ANPLAST.pdf','Come interrare cisterne e serbatoi'],
+  [/irriga|giardin|prato/,'Per l’irrigazione trovi irrigatori, centraline, elettrovalvole e ala gocciolante.',['irrigazione'],'Come-Realizzare-un-Impianto-dIrrigazione-Interrato-AN-PLAST.pdf','Come realizzare un impianto d’irrigazione interrato'],
+  [/grond|pluvial|tetto/,'Per il tetto ci sono canali di gronda e tubi pluviali.',['canali-di-gronda'],'','']
+];
+function consiglio(t){
+  const u=USI.find(x=>x[0].test(t));if(!u)return false;
+  const m=dico(u[1]+'\nPer la scelta giusta sul tuo lavoro senti l’ufficio: 0125 751246.');
+  if(u[3])link(m,u[4],DOC+u[3]);
+  mostra(u[2].flatMap(c=>PROD.filter(p=>p.c===c).slice(0,u[2].length>1?2:4)).map(p=>({p,pt:0,bi:-1})),0,true);return true;
+}
+
+// --- prodotti ---
+function scheda(r){
+  const p=r.p,d=el('div','pl-p'),f=el('div','f');
+  if(p.t){const i=el('img');i.src='data:image/webp;base64,'+p.t;i.alt='';f.append(i)}else f.append(document.createTextNode('AN'));
+  const t=el('div');t.append(el('div','n',p.n),el('div','c',NOMI[p.c]||''));
+  const g=el('div','giu'),pr=el('div','pr');let sel=null;
+  if(p.v.length>1){
+    sel=el('select');sel.setAttribute('aria-label','Misura di '+p.n);
+    for(const v of p.v){const o=el('option','',(v[1]||p.n)+(prezzo(v[3])!=null?'  '+euro(v[3]):''));o.value=v[0];sel.append(o)}
+    if(r.bi>=0)sel.value=p.v[r.bi][0];
+    g.append(sel);
+  }
+  const cur=()=>sel?p.v.find(v=>v[0]==sel.value):p.v[0];
+  const agg=()=>{const c=prezzo(cur()[3]);pr.textContent=c!=null?euro(c):'Prezzo su richiesta'};
+  agg();if(sel)sel.addEventListener('change',agg);
+  const n=el('input');n.type='number';n.min=1;n.value=1;n.setAttribute('aria-label','Quantità di '+p.n);
+  const b=el('button','btn','Aggiungi');b.type='button';
+  b.addEventListener('click',()=>{
+    const q=Math.max(1,parseInt(n.value)||1),v=cur();metti(p,v,q);
+    b.textContent='Aggiunto';setTimeout(()=>b.textContent='Aggiungi',1200);
+    if(!d.dataset.detto){d.dataset.detto=1;dico('Messo nel carrello: '+q+' × '+(v[1]||p.n)+'.');
+      scelte([{t:'Chiedi il preventivo',fa:preventivo,forte:true},{t:'Apri il carrello',eco:false,fa:()=>{chiudi();$('car').showModal()}}])}
+  });
+  g.append(pr,n,b);d.append(f,t,g);
+  if(p.u){const a=el('a','sch','Apri la scheda del prodotto');a.href=p.u;a.target='_blank';a.rel='noopener';d.append(a)}
+  return d;
+}
+function mostra(ris,da,zitto){
+  if(!ris.length)return false;
+  ultimi=ris;daDove=da+4;
+  if(!zitto)dico(da?'Eccone altri.':ris.length===1?'Ho trovato questo.':'Ho trovato '+ris.length+' prodotti. Ecco i più vicini a quello che cerchi.');
+  ris.slice(da,da+4).forEach(r=>log.append(scheda(r)));
+  const s=[];if(ris.length>daDove)s.push({t:'Mostrane altri',fa:()=>mostra(ultimi,daDove)});
+  s.push({t:'Non è quello che cerco',fa:()=>{dico('Scrivimelo in un altro modo, oppure lo mettiamo nel preventivo e ci pensa l’ufficio: in magazzino ci sono quasi 4.000 articoli, più di quelli del negozio online.');scelte([{t:'Mettilo nel preventivo',fa:preventivo},{t:'Parlare con una persona',fa:persona}])}});
+  scelte(s);giu();return true;
+}
+
+// --- preventivo: tre domande, poi il messaggio pronto per WhatsApp ---
+function righeCarrello(){return CAR.map(r=>'- '+r.q+' x '+r.n+(r.d?' ('+r.d+')':'')+(r.s?' ['+r.s+']':''))}
+function testoPrev(){
+  const L=['Buongiorno, vorrei un preventivo.'];
+  if(prev.nome)L.push('Cliente: '+prev.nome);
+  if(prev.luogo)L.push('Consegna: '+prev.luogo);
+  const mat=righeCarrello();if(prev.lista)mat.push(prev.lista);
+  if(mat.length)L.push('Materiale:\n'+mat.join('\n'));
+  return L.join('\n');
+}
+function preventivo(pronta){
+  prev={lista:typeof pronta==='string'?pronta:'',luogo:'',nome:''};
+  if(CAR.length){
+    passo='lista';
+    dico('Nel carrello hai '+(CAR.length===1?'1 articolo':CAR.length+' articoli')+': '+(CAR.length===1?'lo':'li')+' metto nel preventivo.\nVuoi aggiungere altro? Scrivilo qui, oppure vai avanti.');
+    scelte([{t:'Vai avanti',fa:()=>domandaLuogo()}]);
+  }else if(prev.lista){domandaLuogo()}
+  else{passo='lista';dico('Scrivimi cosa ti serve: articoli, diametri e quantità, come su un foglio. Per esempio: 40 m tubo PVC SN8 160, 6 curve 45° da 160.')}
+  inp.focus();
+}
+function domandaLuogo(){passo='luogo';dico('Dove consegniamo? Scrivi il comune o il cantiere.');scelte([{t:'Ritiro in sede',fa:()=>{prev.luogo='Ritiro in sede';domandaNome()}}])}
+function domandaNome(){passo='nome';dico('A che nome lo intesto? Nome o ditta.');scelte([{t:'Salta',fa:()=>fine()}])}
+function fine(){
+  passo=null;const t=testoPrev();
+  const m=dico('Ecco il preventivo da inviare. Si apre su WhatsApp già scritto: ti rispondiamo con disponibilità, sconto e trasporto.');
+  m.append(el('span','riep',t));
+  // lo stesso testo finisce anche nel modulo della pagina
+  nome.value=prev.nome;luogo.value=prev.luogo;lista.value=[...righeCarrello(),prev.lista].filter(Boolean).join('\n');nome.dispatchEvent(new Event('input',{bubbles:true}));
+  const d=scelte([{t:'Invia su WhatsApp',href:WA+'?text='+encodeURIComponent(t),forte:true},{t:'Copia il testo',eco:false,fa:()=>{}},{t:'Ricomincia',fa:()=>preventivo()}]);
+  const c=d.children[1];c.addEventListener('click',()=>copia(c,t));
+  dico('Preferisci la mail? Copia il testo e mandalo a info@anplast.org.');
+}
+
+// --- capire la richiesta ---
+function rispondi(testo){
+  const t=norm(testo);
+  if(passo==='lista'){prev.lista=[prev.lista,testo].filter(Boolean).join('\n');return domandaLuogo()}
+  if(passo==='luogo'){prev.luogo=testo;return domandaNome()}
+  if(passo==='nome'){prev.nome=testo;return fine()}
+  if(/preventiv|quotazion|offerta/.test(t)){const resto=testo.replace(/.*?(preventivo|quotazione|offerta)\s*(per|di|su)?\s*/i,'').trim();return preventivo(resto.length>8?resto:'')}
+  if(/\borar|\bapert[oi]\b|\bapertura|\bchius[oi]\b|\bchiusura|\bsabato|domenica|a che ora|quando siete/.test(t)){orari();if(/domenica/.test(t))dico('La domenica siamo chiusi.');return}
+  if(/dove siete|dove vi trov|indirizz|\bsede\b|arrivar|mappa|maps|dove si trova/.test(t))return dove();
+  if(/telefon|numero|chiamar|whatsapp|mail|contatt|operator|persona|umano|parlare con|ufficio/.test(t))return persona();
+  if(/consegn|spedi|sped\b|trasport|camion|corrier|ritir/.test(t))return consegna();
+  if(/listino|catalogo pdf|sched[ae] tecnic|manual|certificat/.test(t))return listino();
+  if(/scont|\biva\b|pagament|fattur|bonific/.test(t)){if(/pagament|fattur|bonific/.test(t)){dico('Per pagamenti e fatturazione ti risponde l’ufficio.');return persona()}return prezzi()}
+  if(/disponibil|magazzino|pronta consegna|in casa/.test(t)&&parole(testo).length<5){dico('La disponibilità te la confermiamo noi rispondendo al preventivo: in magazzino ci sono quasi 4.000 articoli.');return scelte([{t:'Voglio un preventivo',fa:preventivo}])}
+  if(/chi siete|chi siamo|storia|da quanto|1979|tousco/.test(t))return storia();
+  if(/^(ciao|salve|buongiorno|buonasera|hey|ehi)\b/.test(t)&&parole(testo).length<4){dico('Ciao! Dimmi cosa ti serve.');return MENU()}
+  if(/^(grazie|ok grazie|perfetto|a posto)/.test(t)){return dico('Figurati. Se ti serve altro sono qui.')}
+  if(/sei un (bot|robot)|sei una persona|sei umano|intelligenza artificiale|chi sei/.test(t))return dico('Sono Plasty, l’assistente automatico di AN Plast: cerco nel negozio e preparo i preventivi. Non sono una persona; in ufficio rispondono allo 0125 751246.');
+  if(!PROD.length){dico('Il catalogo si sta ancora caricando. Riprova tra un attimo, oppure scrivimi la lista per un preventivo.');return scelte([{t:'Voglio un preventivo',fa:preventivo}])}
+  const chiede=/che (tubo|cosa)|quale tubo|cosa (serve|uso|ci vuole)|consigli|adatto|devo fare/.test(t);
+  if(chiede&&consiglio(t))return;
+  const ris=cerca(testo);
+  if(mostra(ris,0))return;
+  if(consiglio(t))return;
+  dico('Nel negozio online non l’ho trovato. In magazzino però ci sono quasi 4.000 articoli: lo metto in un preventivo e ti risponde l’ufficio?');
+  scelte([{t:'Sì, mettilo nel preventivo',fa:()=>preventivo(testo)},{t:'Cerco altro',fa:()=>{dico('Dimmi pure.');inp.focus()}},{t:'Parlare con una persona',fa:persona}]);
+}
+
+// --- apertura e chiusura ---
+function apri(){
+  fum.hidden=true;try{sessionStorage.setItem('plasty-visto','1')}catch(e){}
+  pl.hidden=false;apriB.hidden=true;apriB.setAttribute('aria-expanded','true');
+  if(!iniziato){iniziato=true;
+    const c=el('div','pl-ciao'),i=el('img');i.src='img/plasty.webp';i.alt='Plasty, la mascotte di AN Plast: un tubo arancione con la corona';i.width=324;i.height=560;
+    c.append(i,el('div','pl-m','Ciao, sono Plasty, l’assistente automatico di AN Plast.\nTi aiuto a trovare un prodotto, chiedere un preventivo o avere informazioni. Cosa ti serve?'));
+    log.append(c);MENU();
+  }
+  giu();if(matchMedia('(min-width:821px)').matches)inp.focus();
+}
+function chiudi(){pl.hidden=true;apriB.hidden=false;apriB.setAttribute('aria-expanded','false');apriB.focus()}
+apriB.addEventListener('click',apri);$('plDici').addEventListener('click',apri);
+$('plVia').addEventListener('click',()=>{fum.hidden=true;try{sessionStorage.setItem('plasty-visto','1')}catch(e){}});
+$('plChiudi').addEventListener('click',chiudi);
+pl.addEventListener('keydown',e=>{if(e.key==='Escape')chiudi()});
+$('plForm').addEventListener('submit',e=>{e.preventDefault();const t=inp.value.trim();if(!t)return;inp.value='';dico(t,'io');setTimeout(()=>rispondi(t),fermo?0:260)});
+// il fumetto compare una volta sola, dopo la sigla
+let visto=false;try{visto=sessionStorage.getItem('plasty-visto')==='1'}catch(e){}
+if(!visto)setTimeout(()=>{if(pl.hidden&&!$('car').open)fum.hidden=false},7000);
+})();
+</script>
+
 </body></html>
