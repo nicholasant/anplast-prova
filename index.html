@@ -641,10 +641,14 @@ if(matchMedia('(prefers-reduced-motion:no-preference)').matches&&'IntersectionOb
 
 <!-- Plasty: l'assistente del sito. Non usa servizi esterni: cerca nel catalogo già caricato e risponde con i dati di questa pagina. -->
 <style>
-.pl-apri{position:fixed;z-index:40;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));width:78px;height:78px;padding:0;border-radius:50%;border:6px solid #FFFFFF;background:var(--blu);cursor:pointer;box-shadow:0 8px 24px rgba(10,25,60,.42)}
-.pl-apri img{position:absolute;left:50%;bottom:0;width:86px;height:auto;max-width:none;transform:translateX(-50%);clip-path:inset(-30px 0 0 0 round 0 0 32px 32px);pointer-events:none}
+.pl-apri{position:fixed;z-index:40;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));width:86px;height:86px;padding:0;border-radius:50%;border:6px solid #FFFFFF;background:var(--blu);cursor:pointer;box-shadow:0 8px 24px rgba(10,25,60,.42)}
+.pl-buco{position:absolute;left:50%;bottom:0;width:74px;height:130px;margin-left:-37px;overflow:hidden;clip-path:inset(0 round 0 0 37px 37px);pointer-events:none}
+.pl-fig{position:absolute;left:0;bottom:0;width:74px;height:74px;display:block;transform-origin:50% 100%}
+.pl-fig img{display:block;width:100%;height:100%;max-width:none}
+.pl-occhio{position:absolute;left:31%;top:57%;width:15.6%;height:17%;border-radius:50%;background:#E45121;border-bottom:2px solid #7A2A12;transform:scaleY(0);transform-origin:50% 0}
+.pl-occhio.dx{left:56.6%;top:56.6%}
 .pl-apri:hover{border-color:var(--arancio)}
-.pl-fumetto{position:fixed;z-index:40;right:max(104px,calc(env(safe-area-inset-right,0px) + 104px));bottom:calc(98px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:4px;max-width:min(280px,calc(100vw - 130px));background:#FFFFFF;color:var(--testo);border-radius:12px 12px 2px 12px;box-shadow:0 8px 24px rgba(10,25,60,.28);font-weight:600;line-height:1.25}
+.pl-fumetto{position:fixed;z-index:40;right:max(112px,calc(env(safe-area-inset-right,0px) + 112px));bottom:calc(98px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:4px;max-width:min(280px,calc(100vw - 130px));background:#FFFFFF;color:var(--testo);border-radius:12px 12px 2px 12px;box-shadow:0 8px 24px rgba(10,25,60,.28);font-weight:600;line-height:1.25}
 .pl-fumetto button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
 .pl-fumetto .dici{padding:12px 4px 12px 16px}
 .pl-fumetto .via{padding:12px 12px;color:var(--grigio);font-weight:400}
@@ -683,9 +687,10 @@ if(matchMedia('(prefers-reduced-motion:no-preference)').matches&&'IntersectionOb
 .pl-scrivi input{flex:1;min-width:0;min-height:48px;padding:0 12px;border:2px solid var(--riga);border-radius:6px;font:400 1rem var(--corpo);color:var(--testo);background:#FFFFFF}
 .pl-scrivi .btn{flex:none;min-height:48px;padding:0 18px}
 @media (max-width:820px){
-  .pl-apri{bottom:calc(78px + env(safe-area-inset-bottom,0px));right:max(12px,env(safe-area-inset-right,0px));width:68px;height:68px;border-width:5px}
-  .pl-apri img{width:76px;clip-path:inset(-30px 0 0 0 round 0 0 28px 28px)}
-  .pl-fumetto{right:max(88px,calc(env(safe-area-inset-right,0px) + 88px));bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  .pl-apri{bottom:calc(78px + env(safe-area-inset-bottom,0px));right:max(12px,env(safe-area-inset-right,0px));width:74px;height:74px;border-width:5px}
+  .pl-buco{width:64px;height:116px;margin-left:-32px;clip-path:inset(0 round 0 0 32px 32px)}
+  .pl-fig{width:64px;height:64px}
+  .pl-fumetto{right:max(94px,calc(env(safe-area-inset-right,0px) + 94px));bottom:calc(88px + env(safe-area-inset-bottom,0px))}
   .pl{inset:0;width:100%;height:100dvh;border-radius:0}
   .pl-testa{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 }
@@ -695,9 +700,30 @@ if(matchMedia('(prefers-reduced-motion:no-preference)').matches&&'IntersectionOb
   .pl-m,.pl-p{animation:entra .22s ease both}
   .pl-apri{transition:transform .15s ease,border-color .15s ease}
   .pl-apri:active{transform:scale(.94)}
+  /* Plasty nell'angolo: sbuca dal tubo, respira, ogni tanto si tuffa, rispunta e saluta; sbatte gli occhi */
+  .pl-fig{animation:plSbuca .7s .15s cubic-bezier(.3,1.5,.5,1) both,plVivo 8.5s 1.2s ease-in-out infinite}
+  .pl-primo .pl-fig{animation-delay:3.7s,4.8s}
+  .pl-occhio{animation:plOcchi 4.7s 2s infinite}
+  .pl-apri:hover .pl-fig{animation:plSalto .5s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes plSbuca{from{transform:translateY(105%)}to{transform:none}}
+  @keyframes plVivo{
+    0%,14%,28%,100%{transform:translateY(0) rotate(0) scale(1,1)}
+    7%,21%{transform:translateY(0) rotate(0) scale(1,1.025)}
+    36%{transform:translateY(3px) rotate(0) scale(1.02,.97)}
+    42%,47%{transform:translateY(50px) rotate(0) scale(1,1)}
+    53%{transform:translateY(0) rotate(0) scale(.96,1.09)}
+    58%{transform:translateY(0) rotate(0) scale(1.02,.98)}
+    62%{transform:translateY(0) rotate(0) scale(1,1)}
+    68%{transform:translateY(0) rotate(-8deg) scale(1,1)}
+    75%{transform:translateY(0) rotate(7deg) scale(1,1)}
+    82%{transform:translateY(0) rotate(-4deg) scale(1,1)}
+    88%{transform:translateY(0) rotate(0) scale(1,1)}
+  }
+  @keyframes plOcchi{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+  @keyframes plSalto{0%,100%{transform:scale(1,1) rotate(0)}35%{transform:scale(.95,1.12) rotate(-5deg)}70%{transform:scale(1.03,.97) rotate(3deg)}}
 }
 </style>
-<button type="button" class="pl-apri" id="plApri" aria-label="Apri la chat con Plasty, l’assistente di AN Plast" aria-expanded="false" aria-controls="pl"><img src="img/plasty-viso.webp" alt="" width="240" height="240"></button>
+<button type="button" class="pl-apri pl-primo" id="plApri" aria-label="Apri la chat con Plasty, l’assistente di AN Plast" aria-expanded="false" aria-controls="pl"><span class="pl-buco"><span class="pl-fig"><img src="img/plasty-viso.webp" alt="" width="240" height="240"><i class="pl-occhio"></i><i class="pl-occhio dx"></i></span></span></button>
 <div class="pl-fumetto" id="plFumetto" hidden><button type="button" class="dici" id="plDici">Cerchi un tubo? Chiedi a me.</button><button type="button" class="via" id="plVia" aria-label="Chiudi il suggerimento">Chiudi</button></div>
 <div class="pl" id="pl" role="dialog" aria-label="Chat con Plasty" hidden>
   <div class="pl-testa"><img src="img/plasty-viso.webp" alt="" width="240" height="240"><div><b>Plasty</b><small>Assistente automatico di AN Plast</small></div><button type="button" id="plChiudi">Chiudi</button></div>
@@ -913,7 +939,7 @@ function rispondi(testo){
 // --- apertura e chiusura ---
 function apri(){
   fum.hidden=true;try{sessionStorage.setItem('plasty-visto','1')}catch(e){}
-  pl.hidden=false;apriB.hidden=true;apriB.setAttribute('aria-expanded','true');
+  pl.hidden=false;apriB.hidden=true;apriB.classList.remove('pl-primo');apriB.setAttribute('aria-expanded','true');
   if(!iniziato){iniziato=true;
     const c=el('div','pl-ciao'),i=el('img');i.src='img/plasty.webp';i.alt='Plasty, la mascotte di AN Plast: un tubo arancione con la corona';i.width=324;i.height=560;
     c.append(i,el('div','pl-m','Ciao, sono Plasty, l’assistente automatico di AN Plast.\nTi aiuto a trovare un prodotto, chiedere un preventivo o avere informazioni. Cosa ti serve?'));
